@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./back
+    container_name: lunch-backend
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./front
+    container_name: lunch-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      # 같은 compose 네트워크 안에서는 서비스명(backend)으로 통신
+      - API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
